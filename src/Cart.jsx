@@ -1,6 +1,7 @@
 
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { toast } from "react-toastify";
 
 import {
   increaseQuantity,
@@ -73,9 +74,10 @@ function Cart() {
 
                   <button
                     className="remove-btn"
-                    onClick={() =>
-                      dispatch(removeFromCart(item.id))
-                    }
+                    onClick={() => {
+  dispatch(removeFromCart(item.id));
+  toast.info(`${item.name} removed from cart`);
+}}
                   >
                     Remove
                   </button>

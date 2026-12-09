@@ -3,6 +3,7 @@ import React from "react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./redux/cartSlice";
 import "./Nonveg.css";
+import { toast } from "react-toastify";
 
 function Nonveg() {
   const dispatch = useDispatch();
@@ -71,7 +72,10 @@ function Nonveg() {
               <div className="nonveg-bottom">
                 <h3>₹{item.price}</h3>
 
-                <button onClick={() => dispatch(addToCart(item))}>
+                <button onClick={() => {
+  dispatch(addToCart(item));
+  toast.success(`${item.name} added to cart!`);
+}}>
                   ADD
                 </button>
               </div>
